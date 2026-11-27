@@ -653,6 +653,10 @@ img {
   margin-bottom: 20px;
 }
 
+.text input-website {
+  display: none;
+}
+
 .contact-form textarea {
   min-height: 160px;
   resize: vertical;
