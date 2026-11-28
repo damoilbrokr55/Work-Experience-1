@@ -653,7 +653,8 @@ img {
   margin-bottom: 20px;
 }
 
-.text input-website {
+label[for="website"],
+#website {
   display: none;
 }
 
