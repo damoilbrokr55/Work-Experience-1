@@ -12,7 +12,7 @@ form.addEventListener('submit', async (event) => {
   statusEl.className = 'form-status';
 
   const data = Object.fromEntries(new FormData(form));
-    data.pageLoadTime = Date.now() - 1000;
+    data.pageLoadTime = pageLoadTime;
 
 
   try {

@@ -30,8 +30,11 @@ app.post('/contact', (req, res) => {
   }
 
   sendToSupport({ name, email, message });
-  res.json({ ok: true });
+    console.log("Message sent to support");
+        res.json({ ok: true });
 });
+
+    
 
 app.listen(PORT, () => {
   console.log(`Calico Media site running at http://localhost:${PORT}`);
