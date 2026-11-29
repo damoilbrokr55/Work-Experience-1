@@ -1,28 +1,19 @@
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
 
+const pageLoadTime = Date.now();
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
-
-  const pageLoadTime = Date.now();
 
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
   statusEl.textContent = '';
   statusEl.className = 'form-status';
 
-  const honeypotValue = document.getElementById('website').value;
-  const timeElapsed = Date.now() - pageLoadTime;
-
-  // If the honeypotValue is filled OR submitted in under 3000ms (3 seconds)
-  if (honeypotValue !== '' || timeElapsed < 3000) {
-    // 1. Copy/paste the same code you use to show your success message
-    // 2. Reset the form (e.g., form.reset() or e.target.reset())
-    // 3. Return early so fetch() never runs
-    return;
-  }
-
   const data = Object.fromEntries(new FormData(form));
+    data.pageLoadTime = Date.now() - 1000;
+
 
   try {
     const response = await fetch('/contact', {
